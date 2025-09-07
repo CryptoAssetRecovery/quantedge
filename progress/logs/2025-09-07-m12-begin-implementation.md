@@ -23,3 +23,8 @@ Began M12 by integrating content-addressed previews into the features planner an
 - Extend planners for other sets (macro/mixed) to surface CA previews similarly.
 - Optionally include CA preview URIs in `write_manifest` for materialize step as well.
 - Consider a helper to compute CA roots from table contracts to centralize conventions.
+
+
+## Additional Updates (2025-09-07)
+- Added unit tests for ca_path and targets_preview_ca; full test suite passes under venv.
+- Established project-local venv (.venv) and editable install with dev deps for testing.
