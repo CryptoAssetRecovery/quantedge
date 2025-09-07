@@ -4,15 +4,18 @@ This is the canonical, human-first overview of progress for QuantEdge. Detailed,
 
 ## Latest Update
 - Date: 2025-09-07
-- Summary: Established progress tracking framework (AGENTS.md, logs, ADR templates, risk/milestone registers).
+- Summary: Completed M11 — golden dataset seeded, strict ASOF policy enforced, minimal features materialized to silver; IO extra added; unit tests passing.
 
 ## Current Focus
-- Stand up documentation and tracking scaffolds without writing implementation code.
+- Prepare M12: content-hash helper refinements and content-addressed output routing for features.
 
 ## Milestones (snapshot)
-- Foundation documentation and tracking scaffolds: completed (2025-09-07)
-- Repository skeleton and configs (from `plan.md §1–3`): planned
-- CLI stubs (argument parsing only; `plan.md §11.3`): planned
+- Foundation documentation and tracking scaffolds: completed
+- Repository skeleton and configs (from `plan.md §1–3`): completed
+- CLI stubs (argument parsing only; plan.md §2): completed
+- Config contracts + minimal validators: completed
+- Logging adapter scaffolding: completed
+- Catalog handshake + table registry scaffolds: completed
 
 ## Open Risks (snapshot)
 - See `RISKS.md` for full details.
@@ -21,9 +24,28 @@ This is the canonical, human-first overview of progress for QuantEdge. Detailed,
 - ADR-0001: Adopt repository-wide progress tracking structure and conventions.
 
 ## Logs
+- 2025-09-07 – m11-complete: progress/logs/2025-09-07-m11-complete.md
+- 2025-09-07 – m11-minimal-silver-kickoff: progress/logs/2025-09-07-m11-minimal-silver-kickoff.md
+- 2025-09-07 – registry-snapshot-init: progress/logs/2025-09-07-registry-snapshot-init.md
+- 2025-09-07 – mlflow-milestone-progress: progress/logs/2025-09-07-mlflow-milestone-progress.md
+- 2025-09-07 – catalog-init-milestone: progress/logs/2025-09-07-catalog-init-milestone.md
+- 2025-09-07 – content-hash-and-flow-scaffolds: progress/logs/2025-09-07-content-hash-and-flow-scaffolds.md
+- 2025-09-07 – manifest-enrichment-and-ca-helper: progress/logs/2025-09-07-manifest-enrichment-and-ca-helper.md
+- 2025-09-07 – manifest-writer-and-hash-utils: progress/logs/2025-09-07-manifest-writer-and-hash-utils.md
 - 2025-09-07 – kickoff: progress/logs/2025-09-07-kickoff.md
+- 2025-09-07 – cli-stubs: progress/logs/2025-09-07-cli-stubs.md
+- 2025-09-07 – cli-tests: progress/logs/2025-09-07-cli-tests.md
+- 2025-09-07 – cli-help-config-adr: progress/logs/2025-09-07-cli-help-config-adr.md
+- 2025-09-07 – structlog-adapter-and-milestones: progress/logs/2025-09-07-structlog-adapter-and-milestones.md
+- 2025-09-07 – optional-extras-and-milestone-complete: progress/logs/2025-09-07-optional-extras-and-milestone-complete.md
+- 2025-09-07 – catalog-registry-scaffold: progress/logs/2025-09-07-catalog-registry-scaffold.md
+- 2025-09-07 – ingestion-planning-kickoff: progress/logs/2025-09-07-ingestion-planning-kickoff.md
+- 2025-09-07 – ingestion-planning-estimates: progress/logs/2025-09-07-ingestion-planning-estimates.md
+- 2025-09-07 – features-planning-kickoff: progress/logs/2025-09-07-features-planning-kickoff.md
+- 2025-09-07 – planner-enhancements: progress/logs/2025-09-07-planner-enhancements.md
 
 ## Next Steps
-- Populate `MILESTONES.md` with owners/target dates aligned to `plan.md` sections.
-- Begin repo skeleton scaffolding per `plan.md` (docs/configs only, no code) when approved.
-
+- Implement deeper content-addressed paths for feature outputs (M12).
+- Add schema validation (Pandera) for silver tables and macro event joins in a subsequent milestone.
+- Expand golden coverage to multiple symbols/timeframes.
+- 2025-09-07 – m12-begin-implementation: progress/logs/2025-09-07-m12-begin-implementation.md
