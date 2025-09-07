@@ -1,0 +1,10 @@
+# Evaluation defaults (align with plan.md)
+cv_scheme: cpcv
+folds: 6
+purge_bars: 20
+embargo_bars: 5
+tests:
+  dsr_min: 0.1
+  spa_alpha: 0.05
+  dm_alpha: 0.05
+

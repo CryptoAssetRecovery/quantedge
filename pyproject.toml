@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantedge"
+version = "0.0.1"
+description = "QuantEdge: edge mining and research CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary"}
+authors = [{ name = "QuantEdge Team" }]
+dependencies = [
+  "typer>=0.9,<1.0",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+qedge = "qedge.cli.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+io = [
+  "polars>=0.20,<1.0",
+  "pyarrow>=14,<16",
+]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "structlog>=23.2",
+]
+logging = [
+  "structlog>=23.2",
+]
+
+flows = [
+  "prefect>=2.16,<3",
+]

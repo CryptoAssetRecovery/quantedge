@@ -1,5 +1,36 @@
 # QuantEdge Technical Decisions
 
+## CLI Quickstart (dev)
+
+- Help (module): `PYTHONPATH=src python -m qedge.cli --help`
+- Help (installed): `qedge --help`
+- Example: `PYTHONPATH=src python -m qedge.cli mine spreads --pairs X:Y,A:B`
+- Subcommand help: `PYTHONPATH=src python -m qedge.cli data ingest --help`
+- Global options: `--config`, `--catalog`, `--env-file`, `--log-level`, `--dry-run`, `--seed`, `--run-id`
+- Notes: current CLI is dry-run only; commands validate options and echo a structured plan.
+
+### Dev environment
+
+1) Create and activate a venv
+- `python -m venv .venv && source .venv/bin/activate`
+
+2) Install project (editable) + dev deps
+- `pip install -e .[dev]`
+- Optional JSON logging: `pip install -e .[logging]` and set `QEDGE_LOG_FORMAT=json`
+
+3) Run tests
+- Single file: `python -m pytest -q tests/unit/test_cli.py` (or `make test`)
+- Full suite: `make test-all` (runs `pytest -q`)
+
+### JSON logging (optional)
+
+- Enable JSON output by installing the logging extra and setting `QEDGE_LOG_FORMAT=json`:
+  - `pip install -e .[logging]`
+  - `QEDGE_LOG_FORMAT=json PYTHONPATH=src python -m qedge.cli --log-level DEBUG data validate`
+  - Falls back to plain logs if `structlog` is unavailable.
+
+If you see `ModuleNotFoundError: No module named 'typer'`, ensure you're using the same interpreter for pytest as for Python: prefer `python -m pytest` over bare `pytest`, or run `pip install -e .[dev]` inside the active venv.
+
 ## 1) High‑level system
 
 **Objective:** Continuously mine relationships across market (OHLC) and macro/time‑stamped datasets, validate them with time‑series‑correct statistics, promote robust “edges” into a live paper‑trading book, and monitor for degradation.

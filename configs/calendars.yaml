@@ -1,0 +1,16 @@
+# Exchange sessions & macro release times (skeleton; fill as needed)
+market_timezones:
+  default: America/New_York
+
+exchanges:
+  NYSE:
+    open: "09:30:00"
+    close: "16:00:00"
+    timezone: America/New_York
+
+macro_releases_et:
+  CPI: "08:30:00"
+  NFP: "08:30:00"
+  GDP: "08:30:00"
+  PCE: "08:30:00"
+

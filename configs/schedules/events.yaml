@@ -1,0 +1,6 @@
+# Macro events cadence (skeleton)
+jobs:
+  macro_events_0831et:
+    when: "08:31 America/New_York"
+    description: Build macro event-aligned features (post-release barrier).
+

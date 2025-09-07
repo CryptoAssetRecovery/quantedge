@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors
+.idea/
+.vscode/
+
+# Data/artifacts
+data_lake/**
+!data_lake/registry/
+!data_lake/registry/edges/
+!data_lake/registry/snapshots/
+!data_lake/catalogs/
+
+# MLflow
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,29 @@
+project:
+  name: quantedge
+  timezone_default: UTC
+  market_timezone: America/New_York
+paths:
+  lake_root: data_lake
+  catalog: data_lake/catalogs/quantedge.duckdb
+mlflow:
+  tracking_uri: file:./mlruns
+  experiment: quantedge-default
+runtime:
+  orchestrator: prefect
+  distributed: ray
+  gpu_enabled: false
+logging:
+  level: INFO
+  json: true
+  sampling_rate: 1.0
+validation_defaults:
+  cv: cpcv
+  folds: 6
+  purge_bars: 20
+  embargo_bars: 5
+selection_thresholds:
+  dsr_min: 0.1
+  spa_alpha: 0.05
+  dm_alpha: 0.05
+costs_profile: default
+

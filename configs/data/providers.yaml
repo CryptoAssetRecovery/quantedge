@@ -1,0 +1,29 @@
+providers:
+  tiingo:
+    enabled: true
+    base_url: https://api.tiingo.com
+    key_env: TIINGO_KEY
+    rate_limit_per_min: 60
+  polygon:
+    enabled: true
+    base_url: https://api.polygon.io
+    key_env: POLYGON_KEY
+    rate_limit_per_min: 300
+  fred:
+    enabled: true
+    base_url: https://api.stlouisfed.org
+    key_env: FRED_KEY
+  alfred:
+    enabled: true
+    base_url: https://api.stlouisfed.org
+  bls:
+    enabled: true
+    release_times_et:
+      cpi: "08:30:00"
+      payrolls: "08:30:00"
+  bea:
+    enabled: true
+    release_times_et:
+      gdp: "08:30:00"
+      pce: "08:30:00"
+

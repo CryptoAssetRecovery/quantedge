@@ -6,7 +6,7 @@ P25-09-07
 - Summary: Completed M12 — content-hash helpers and content-addressed preview paths integrated into features planner and manifests; tests passing.
 
 ## Current Focus
-- M13: Prefect flow skeleton emitting JSON logs (keep minimal).
+- M10: CLI manifests everywhere — verify flow paths also emit manifests; expand coverage.
 
 ## Milestones (snapshot)
 - Foundation documentation and tracking scaffolds: completed
@@ -21,6 +21,7 @@ P25-09-07
 
 ## Decisions Since Last Update
 - ADR-0001: Adopt repository-wide progress tracking structure and conventions.
+- ADR-0002: Logging approach for CLI and services — accepted.
 
 ## Logs
 - 2025-09-07 – m11-complete: progress/logs/2025-09-07-m11-complete.md
@@ -42,11 +43,11 @@ P25-09-07
 - 2025-09-07 – ingestion-planning-estimates: progress/logs/2025-09-07-ingestion-planning-estimates.md
 - 2025-09-07 – features-planning-kickoff: progress/logs/2025-09-07-features-planning-kickoff.md
 - 2025-09-07 – planner-enhancements: progress/logs/2025-09-07-planner-enhancements.md
+- 2025-09-07 – m13-begin-implementation: progress/logs/2025-09-07-m13-begin-implementation.md
+- 2025-09-07 – m13-wrap-up: progress/logs/2025-09-07-m13-wrap-up.md
 
 ## Next Steps
 - Implement deeper content-addressed paths for feature outputs (M12).
 - Add schema validation (Pandera) for silver tables and macro event joins in a subsequent milestone.
 - Expand golden coverage to multiple symbols/timeframes.
 - 2025-09-07 – m12-begin-implementation: progress/logs/2025-09-07-m12-begin-implementation.md
-
-- 2025-09-07 – m12-complete: progress/logs/2025-09-07-m12-complete.md

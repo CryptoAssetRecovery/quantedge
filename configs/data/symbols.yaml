@@ -1,0 +1,9 @@
+# Partial universes; extend per plan.md §3.4
+universes:
+  etf_core:
+    timeframes: ["1h", "1d"]
+    symbols: ["SPY", "QQQ", "IWM", "TLT", "HYG"]
+  futures_micros_exec:  # execution-only routing; discovery uses indices/ES/NQ continuous
+    timeframes: ["1h", "1d"]
+    symbols: ["MES", "MNQ"]
+

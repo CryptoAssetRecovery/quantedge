@@ -1,0 +1,6 @@
+# Nightly cadence (skeleton)
+jobs:
+  data_ingest_nightly:
+    when: "EOD"
+    description: Ingest market/macro data to raw/ partitions.
+

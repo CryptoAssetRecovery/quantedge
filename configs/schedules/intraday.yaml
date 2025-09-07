@@ -1,0 +1,6 @@
+# Intraday cadence (skeleton)
+jobs:
+  features_hourly:
+    when: "5m after bar close"
+    description: Build/refresh silver features tables.
+

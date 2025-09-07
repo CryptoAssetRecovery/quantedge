@@ -111,3 +111,25 @@ def build(
     if targets_written:
         out_payload["targets_written"] = targets_written
     typer.echo(out_payload)
+
+
+@app.command("plan-flow")
+def plan_flow(
+    ctx: typer.Context,
+    set: str = typer.Option("all", "--set", help="market|macro|mixed|all"),
+    timeframes: str | None = typer.Option(None, "--timeframes", help="e.g., 1h,1d"),
+    universe: str | None = typer.Option(None, "--universe"),
+):
+    """Execute the minimal Prefect flow that plans feature builds.
+
+    Emits structured JSON logs when QEDGE_LOG_FORMAT=json and structlog is installed.
+    This is a no-op flow (planning only)."""
+    try:
+        from qedge.flows import features_hourly_plan  # type: ignore
+        out = features_hourly_plan(ctx.obj or {}, set=set, timeframes=timeframes, universe=universe)
+    except Exception:
+        # Fallback to direct planner if flow import fails for any reason
+        from qedge.features.planning import compute_feature_build_plan
+        plan = compute_feature_build_plan(ctx_obj=(ctx.obj or {}), set=set, timeframes=timeframes, universe=universe)
+        out = plan.to_dict()
+    typer.echo(out)

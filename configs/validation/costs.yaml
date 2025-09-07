@@ -1,0 +1,11 @@
+# Cost profile defaults (skeleton)
+profiles:
+  default:
+    ibkr:
+      futures_commission_per_contract: 0.85
+      exchange_fees_per_contract: 1.25
+    equity:
+      sec_section31_bps: 0.00229
+      taf_per_share_usd: 0.000145
+    slippage_model: halfspread
+

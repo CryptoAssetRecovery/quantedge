@@ -1,0 +1,12 @@
+rolls:
+  ES:
+    method: ratio_adjusted
+    trigger: volume_lead
+    check_time: "16:00:00 America/New_York"
+    lag_days: 1
+  NQ:
+    method: ratio_adjusted
+    trigger: volume_lead
+    check_time: "16:00:00 America/New_York"
+    lag_days: 1
+
