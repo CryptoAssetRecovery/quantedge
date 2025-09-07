@@ -2,12 +2,11 @@
 
 This is the canonical, human-first overview of progress for QuantEdge. Detailed, dated entries live under `progress/logs/`. See AGENTS.md for process.
 
-## Latest Update
-- Date: 2025-09-07
-- Summary: Completed M11 — golden dataset seeded, strict ASOF policy enforced, minimal features materialized to silver; IO extra added; unit tests passing.
+P25-09-07
+- Summary: Completed M12 — content-hash helpers and content-addressed preview paths integrated into features planner and manifests; tests passing.
 
 ## Current Focus
-- Prepare M12: content-hash helper refinements and content-addressed output routing for features.
+- M13: Prefect flow skeleton emitting JSON logs (keep minimal).
 
 ## Milestones (snapshot)
 - Foundation documentation and tracking scaffolds: completed
@@ -49,3 +48,5 @@ This is the canonical, human-first overview of progress for QuantEdge. Detailed,
 - Add schema validation (Pandera) for silver tables and macro event joins in a subsequent milestone.
 - Expand golden coverage to multiple symbols/timeframes.
 - 2025-09-07 – m12-begin-implementation: progress/logs/2025-09-07-m12-begin-implementation.md
+
+- 2025-09-07 – m12-complete: progress/logs/2025-09-07-m12-complete.md

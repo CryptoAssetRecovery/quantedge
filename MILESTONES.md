@@ -15,7 +15,7 @@ Milestones align to `plan.md` and are tracked at a deliverable level. We intenti
 | M09 | Registry snapshot init | Signed empty snapshot written under data_lake/registry/snapshots with manifest of zero edges | completed |
 | M10 | CLI manifests everywhere | All CLI subcommands emit manifest.json in dry-run with run_id, inputs, target context | in_progress |
 | M11 | Minimal silver on golden data | Synthetic/golden datasets validate schemas + strict backward ASOF joins; example features materialized | completed |
-| M12 | Content-hash helper + CA paths | Hash functions for artifacts and integration to compute content-addressed output paths (previews) | in_progress |
+| M12 | Content-hash helper + CA paths | Hash functions for artifacts and integration to compute content-addressed output paths (previews) | completed |
 | M13 | Prefect flow skeleton + JSON logs | First flow emits JSON logs end-to-end; ADR-0002 flipped to accepted | planned |
 | M14 | Registry scaffolding (phase 1) | Pydantic models; CLI: init-edge, list, show, snapshot, diff; basic rule checks | planned |
 | M15 | Costs/fees scaffolding | Load costs profile YAML; fees show/refresh stubs; no external fetch yet | planned |
