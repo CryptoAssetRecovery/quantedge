@@ -495,6 +495,10 @@ audit:
 * `bar_source: str` *("native"|"resampled")*
 * **Partitioning:** `symbol`, `timeframe`, `dt=YYYY-MM-DD`
 
+Resampling policy (M17):
+- Minute→hourly uses UTC hour buckets with exactly 60 minutes; incomplete hours are skipped (no partial bars).
+- Set `bar_source` to `native` for 1min inputs and `resampled` for derived bars; preserve `timeframe` accordingly (e.g., `1h`).
+
 ### 5.2 Macro series (`bronze.macro_series`)
 
 * `series_id: str` *(e.g., "CPIAUCSL")*

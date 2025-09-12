@@ -7,7 +7,10 @@ from typing import Any, Dict, Iterable, List, Tuple
 
 from qedge.catalog.registry import table_path
 from qedge.features.market import compute_market_features
-from qedge.utils.io import write_records_parquet_or_jsonl, read_csv_records, parse_ts, ymd_from_ts
+from qedge.utils.io import write_records_parquet_or_jsonl, read_csv_records, parse_ts, ymd_from_ts, ensure_dir
+from qedge.utils.hashing import content_hash_file
+from qedge.utils.paths import ca_path
+import shutil
 
 
 def _load_golden_bars_csv(root: Path) -> Dict[Tuple[str, str], List[Dict[str, Any]]]:
@@ -54,6 +57,7 @@ def materialize_from_golden(
     input_root: Path,
     symbols: Iterable[str],
     timeframes: Iterable[str],
+    feature_set_id: str | None = None,
 ) -> List[str]:
     """Compute and write minimal market features to silver from golden bars.
 
@@ -86,6 +90,7 @@ def materialize_from_golden(
                         "rv_20": r.get("rv_20"),
                         "dd_60": r.get("dd_60"),
                         "z_20": r.get("z_20"),
+                        "feature_set_id": feature_set_id,
                     }
                 )
             for dt, recs in buckets.items():
@@ -96,5 +101,19 @@ def materialize_from_golden(
                     {"symbol": sym, "timeframe": tf, "dt": dt},
                 )
                 out_path = Path(tgt_dir) / "part-0000.parquet"
-                written.append(write_records_parquet_or_jsonl(recs, out_path))
+                actual_path = write_records_parquet_or_jsonl(recs, out_path)
+                written.append(actual_path)
+
+                # Compute content hash and write content-addressed copy
+                try:
+                    h = content_hash_file(actual_path)
+                    ca_root = table_path(lake_root, "silver", "features_market") + "/_content"
+                    # Derive extension from the actual file written
+                    ext = Path(actual_path).suffix.lstrip(".") or "parquet"
+                    ca_target = ca_path(ca_root, h, leaf_name="features", ext=ext)
+                    ensure_dir(ca_target)
+                    shutil.copyfile(actual_path, ca_target)
+                except Exception:
+                    # Non-fatal: CA copy is best-effort in this scaffold
+                    pass
     return written

@@ -41,3 +41,7 @@ logging = [
 flows = [
   "prefect>=2.16,<3",
 ]
+validation = [
+  "pandas>=1.5,<3",
+  "pandera>=0.19,<0.20",
+]

@@ -56,11 +56,12 @@ def reconcile(
     logger.info("Plan paper reconcile", extra=payload)
     try:
         from qedge.utils.manifest import write_manifest
+        start = datetime.now(timezone.utc)
         end = datetime.now(timezone.utc)
         dur_ms = int((end - start).total_seconds() * 1000)
-        write_manifest(action="paper.run", inputs=payload, targets=[], ctx_obj=(ctx.obj or {}),
+        write_manifest(action="paper.reconcile", inputs=payload, targets=[], ctx_obj=(ctx.obj or {}),
                        start_ts=start.isoformat(), end_ts=end.isoformat(), duration_ms=dur_ms,
                        source_uris=[], target_uris=[])
     except Exception:
-        logging.getLogger("qedge.paper").debug("manifest_write_failed", extra={"action": "paper.run"})
+        logging.getLogger("qedge.paper").debug("manifest_write_failed", extra={"action": "paper.reconcile"})
     typer.echo(payload)

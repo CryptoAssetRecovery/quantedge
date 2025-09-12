@@ -69,6 +69,7 @@ def build(
                 input_root=golden_root,
                 symbols=symbols,
                 timeframes=tfs,
+                feature_set_id=plan.feature_set_id,
             )
         except Exception as e:
             logger.error("materialize_failed", extra={"error": str(e)})

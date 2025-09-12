@@ -2,11 +2,11 @@
 
 This is the canonical, human-first overview of progress for QuantEdge. Detailed, dated entries live under `progress/logs/`. See AGENTS.md for process.
 
-P25-09-07
-- Summary: Completed M12 — content-hash helpers and content-addressed preview paths integrated into features planner and manifests; tests passing.
+P25-09-10
+- Summary: Completed M21 — triple-barrier core implemented, labels written to gold/<edge>/labels with CA copy, unit tests on synthetic series, CLI supports golden and lake-backed runs with auto-discovery; registry writeback added.
 
 ## Current Focus
-- M10: CLI manifests everywhere — verify flow paths also emit manifests; expand coverage.
+- M22: Validation harness — CPCV with purge/embargo; DSR/SPA/DM; per-fold metrics saved; MLflow params/tags.
 
 ## Milestones (snapshot)
 - Foundation documentation and tracking scaffolds: completed
@@ -24,6 +24,23 @@ P25-09-07
 - ADR-0002: Logging approach for CLI and services — accepted.
 
 ## Logs
+- 2025-09-10 – m21-complete: progress/logs/2025-09-10-m21-complete.md
+- 2025-09-10 – m21-refinements: progress/logs/2025-09-10-m21-refinements.md
+- 2025-09-10 – m21-kickoff: progress/logs/2025-09-10-m21-kickoff.md
+- 2025-09-08 – m20a-complete: progress/logs/2025-09-08-m20a-complete.md
+- 2025-09-08 – m20-kickoff: progress/logs/2025-09-08-m20-kickoff.md
+- 2025-09-08 – m18-complete: progress/logs/2025-09-08-m18-complete.md
+- 2025-09-08 – m18-impl-join-and-tests: progress/logs/2025-09-08-m18-impl-join-and-tests.md
+- 2025-09-08 – m18-kickoff: progress/logs/2025-09-08-m18-kickoff.md
+- 2025-09-08 – m19-impl-and-tests: progress/logs/2025-09-08-m19-impl-and-tests.md
+- 2025-09-08 – m19-complete: progress/logs/2025-09-08-m19-complete.md
+- 2025-09-08 – m19-kickoff: progress/logs/2025-09-08-m19-kickoff.md
+- 2025-09-08 – m17-complete: progress/logs/2025-09-08-m17-complete.md
+- 2025-09-08 – m17-impl-schemas-transforms: progress/logs/2025-09-08-m17-impl-schemas-transforms.md
+- 2025-09-08 – m17-kickoff: progress/logs/2025-09-08-m17-kickoff.md
+- 2025-09-08 – m16-complete: progress/logs/2025-09-08-m16-complete.md
+- 2025-09-08 – m16-data-adapters-kickoff: progress/logs/2025-09-08-m16-data-adapters-kickoff.md
+- 2025-09-07 – m15-costs-fees-scaffolding: progress/logs/2025-09-07-m15-costs-fees-scaffolding.md
 - 2025-09-07 – m11-complete: progress/logs/2025-09-07-m11-complete.md
 - 2025-09-07 – m11-minimal-silver-kickoff: progress/logs/2025-09-07-m11-minimal-silver-kickoff.md
 - 2025-09-07 – registry-snapshot-init: progress/logs/2025-09-07-registry-snapshot-init.md
@@ -45,9 +62,15 @@ P25-09-07
 - 2025-09-07 – planner-enhancements: progress/logs/2025-09-07-planner-enhancements.md
 - 2025-09-07 – m13-begin-implementation: progress/logs/2025-09-07-m13-begin-implementation.md
 - 2025-09-07 – m13-wrap-up: progress/logs/2025-09-07-m13-wrap-up.md
+- 2025-09-07 – m10-manifests-coverage-and-bugfixes: progress/logs/2025-09-07-m10-manifests-coverage-and-bugfixes.md
+- 2025-09-07 – m14-kickoff-registry-schema: progress/logs/2025-09-07-m14-kickoff-registry-schema.md
+- 2025-09-07 – m10-complete: progress/logs/2025-09-07-m10-complete.md
+- 2025-09-07 – m14-registry-cli-wiring: progress/logs/2025-09-07-m14-registry-cli-wiring.md
+- 2025-09-07 – m14-complete: progress/logs/2025-09-07-m14-complete.md
 
 ## Next Steps
-- Implement deeper content-addressed paths for feature outputs (M12).
-- Add schema validation (Pandera) for silver tables and macro event joins in a subsequent milestone.
-- Expand golden coverage to multiple symbols/timeframes.
-- 2025-09-07 – m12-begin-implementation: progress/logs/2025-09-07-m12-begin-implementation.md
+- Integrate label materialization with silver features (per plan.md §5.5) and enforce schema.
+- Add deterministic label checks across specific indices and broaden synthetic scenarios.
+
+## Logs
+- 2025-09-07 – next-milestones-e2e-alpha: progress/logs/2025-09-07-next-milestones-e2e-alpha.md

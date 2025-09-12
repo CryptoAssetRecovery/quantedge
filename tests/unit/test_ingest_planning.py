@@ -69,3 +69,27 @@ def test_ingest_estimates_present():
     out = result.stdout
     assert "estimated_days" in out
     assert "estimated_calls" in out
+
+
+def test_ingest_recommended_chunk_and_rate_limit():
+    result = runner.invoke(
+        app,
+        [
+            "data",
+            "ingest",
+            "--provider",
+            "polygon",
+            "--universe",
+            "etf_core",
+            "--timeframe",
+            "1min",
+            "--since",
+            "2025-01-01",
+        ],
+    )
+    assert result.exit_code == 0
+    out = result.stdout
+    # Heuristic chunking for minute bars should be present
+    assert "recommended_chunk_days" in out
+    # Provider rate limit present per config
+    assert "rate_limit_per_min" in out

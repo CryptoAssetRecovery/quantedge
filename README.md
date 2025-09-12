@@ -6,6 +6,9 @@
 - Help (installed): `qedge --help`
 - Example: `PYTHONPATH=src python -m qedge.cli mine spreads --pairs X:Y,A:B`
 - Subcommand help: `PYTHONPATH=src python -m qedge.cli data ingest --help`
+- Bronze validation (golden data): `PYTHONPATH=src python -m qedge.cli data validate-bronze-golden --golden-root tests/data/golden/bronze`
+- Silver ASOF validation (golden): `PYTHONPATH=src python -m qedge.cli data validate-silver-asof-golden --golden-root tests/data/golden/bronze --series-id CPI --symbol SPY`
+ - Features (golden, minimal materialization): `PYTHONPATH=src QEDGE_IO_PREFER_JSONL=1 python -m qedge.cli features build --set market --universe etf_core --timeframes 1d --materialize --golden-root tests/data/golden/bronze`
 - Global options: `--config`, `--catalog`, `--env-file`, `--log-level`, `--dry-run`, `--seed`, `--run-id`
 - Notes: current CLI is dry-run only; commands validate options and echo a structured plan.
 
@@ -17,6 +20,7 @@
 2) Install project (editable) + dev deps
 - `pip install -e .[dev]`
 - Optional JSON logging: `pip install -e .[logging]` and set `QEDGE_LOG_FORMAT=json`
+- Optional validation extras (Pandera+pandas): `pip install -e .[validation]`
 
 3) Run tests
 - Single file: `python -m pytest -q tests/unit/test_cli.py` (or `make test`)
@@ -27,6 +31,7 @@
 - Enable JSON output by installing the logging extra and setting `QEDGE_LOG_FORMAT=json`:
   - `pip install -e .[logging]`
   - `QEDGE_LOG_FORMAT=json PYTHONPATH=src python -m qedge.cli --log-level DEBUG data validate`
+  - `QEDGE_LOG_FORMAT=json PYTHONPATH=src python -m qedge.cli --log-level DEBUG features build --set market --universe etf_core --timeframes 1d --materialize`
   - Falls back to plain logs if `structlog` is unavailable.
 
 If you see `ModuleNotFoundError: No module named 'typer'`, ensure you're using the same interpreter for pytest as for Python: prefer `python -m pytest` over bare `pytest`, or run `pip install -e .[dev]` inside the active venv.
@@ -171,6 +176,7 @@ quantedge/
 ### 4.4 Derived bars
 
 * Resample minute→hourly/daily with **exchange‑aware session calendars**; no mixing across sessions; persist `bar_source` (native vs. resampled).
+* M17 policy: minute→hourly uses complete bars only (60 minutes present) on UTC hour boundaries; partial hours are skipped.
 
 ---
 
