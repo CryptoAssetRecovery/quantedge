@@ -111,8 +111,9 @@ def compute_triple_barrier(
     out: List[LabelRecord] = []
     for i in range(n):
         s = sigmas[i]
-        if not isfinite(s) or s <= 0:
-            # Not enough history or zero volatility → skip (no label)
+        # If no volatility yet, allow intrabar evaluation to proceed (tie policy may apply)
+        if not isfinite(s) or (s <= 0 and not use_intrabar):
+            # Not enough history for non-intrabar path → skip
             continue
         p0 = prices[i]
         pt_r = pt_mult * s
@@ -125,7 +126,10 @@ def compute_triple_barrier(
         label = 0
         outcome = "timeout"
         exit_j = j_end
-        for j in range(i + 1, j_end + 1):
+        # When intrabar is enabled, evaluate the current bar first (j == i).
+        # Otherwise, start at the next bar.
+        j_start = i if use_intrabar else i + 1
+        for j in range(j_start, j_end + 1):
             if use_intrabar and highs is not None and lows is not None:
                 try:
                     hi = float(highs[j])

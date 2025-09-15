@@ -2,11 +2,14 @@
 
 This is the canonical, human-first overview of progress for QuantEdge. Detailed, dated entries live under `progress/logs/`. See AGENTS.md for process.
 
+P25-09-12
+- Summary: CTO review completed. Marked M20 “Motif miner (CPU)” as completed, kept M21 completed, and moved M22 “Validation harness” to in_progress. Logged three small but important fixes (resampler minute filter; DST-aware ET→UTC; DuckDB view naming/creation). Adopted a Milestone Briefs framework (ADR-0003) and created the M22 brief to drive detailed execution.
+
 P25-09-10
 - Summary: Completed M21 — triple-barrier core implemented, labels written to gold/<edge>/labels with CA copy, unit tests on synthetic series, CLI supports golden and lake-backed runs with auto-discovery; registry writeback added.
 
 ## Current Focus
-- M22: Validation harness — CPCV with purge/embargo; DSR/SPA/DM; per-fold metrics saved; MLflow params/tags.
+- M26: Monitoring lite — completed. Next: optional enhancements (KS/half-life metrics wiring, alert sinks).
 
 ## Milestones (snapshot)
 - Foundation documentation and tracking scaffolds: completed
@@ -22,6 +25,7 @@ P25-09-10
 ## Decisions Since Last Update
 - ADR-0001: Adopt repository-wide progress tracking structure and conventions.
 - ADR-0002: Logging approach for CLI and services — accepted.
+- ADR-0004: Treat same-status registry promotions as idempotent — accepted.
 
 ## Logs
 - 2025-09-10 – m21-complete: progress/logs/2025-09-10-m21-complete.md
@@ -68,9 +72,12 @@ P25-09-10
 - 2025-09-07 – m14-registry-cli-wiring: progress/logs/2025-09-07-m14-registry-cli-wiring.md
 - 2025-09-07 – m14-complete: progress/logs/2025-09-07-m14-complete.md
 
-## Next Steps
-- Integrate label materialization with silver features (per plan.md §5.5) and enforce schema.
-- Add deterministic label checks across specific indices and broaden synthetic scenarios.
+- Add optional KS/half‑life metrics ingestion for monitor (wire to validation report/gold stats).
+- Optional alert/webhook sink for breach notifications.
 
 ## Logs
+- 2025-09-12 – cto-review-and-m22-kickoff: progress/logs/2025-09-12-cto-review-and-m22-kickoff.md
+- 2025-09-12 – m22-c1-cpcv-splitter: progress/logs/2025-09-12-m22-c1-cpcv-splitter.md
+- 2025-09-12 – m22-c2-c4-validation-metrics-and-gates: progress/logs/2025-09-12-m22-c2-c4-validation-metrics-and-gates.md
+- 2025-09-12 – registry-gates-remediation: progress/logs/2025-09-12-registry-gates-remediation.md
 - 2025-09-07 – next-milestones-e2e-alpha: progress/logs/2025-09-07-next-milestones-e2e-alpha.md

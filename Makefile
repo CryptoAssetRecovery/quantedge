@@ -12,3 +12,7 @@ test-all:
 setup:
 	$(PY) -m pip install -U pip
 	$(PY) -m pip install -e .[dev]
+
+.PHONY: smoke-validate
+smoke-validate:
+	bash scripts/smoke_validate.sh

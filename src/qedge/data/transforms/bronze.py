@@ -92,9 +92,9 @@ def resample_minute_to_hour_strict(records: Iterable[Dict[str, Any]]) -> List[Di
     cleaned = clean_market_bars(records, bar_source="native")
     buckets: Dict[Tuple[str, str, datetime], List[Dict[str, Any]]] = {}
     for r in cleaned:
-        if str(r.get("timeframe")).lower() not in {"1", "1m", "1min", "minute", "1min"}:
-            # treat as minute if exact string matches '1min'
-            pass
+        # Accept common minute aliases; skip anything else
+        if str(r.get("timeframe")).lower() not in {"1m", "1min", "minute"}:
+            continue
         ts: datetime = r["ts_utc"]  # type: ignore
         sym = str(r.get("symbol"))
         bucket = _hour_bucket(ts)
@@ -135,4 +135,3 @@ def resample_minute_to_hour_strict(records: Iterable[Dict[str, Any]]) -> List[Di
             }
         )
     return out
-

@@ -1,5 +1,11 @@
 # QuantEdge Technical Decisions
 
+## Status & Tracking
+- Current snapshot: see `progress.md` (latest update, next steps).
+- Milestones and state: `MILESTONES.md` (links to briefs under `docs/milestones/`).
+- Decisions index: `DECISIONS.md` with full ADRs under `docs/decisions/`.
+- Process & conventions: `AGENTS.md`.
+
 ## CLI Quickstart (dev)
 
 - Help (module): `PYTHONPATH=src python -m qedge.cli --help`
@@ -35,6 +41,23 @@
   - Falls back to plain logs if `structlog` is unavailable.
 
 If you see `ModuleNotFoundError: No module named 'typer'`, ensure you're using the same interpreter for pytest as for Python: prefer `python -m pytest` over bare `pytest`, or run `pip install -e .[dev]` inside the active venv.
+
+## Validation & Promotion RUNBOOK (dev)
+
+- Generate labels (from golden fixtures):
+  - `PYTHONPATH=src QEDGE_IO_PREFER_JSONL=1 python -m qedge.cli label triple-barrier --edge-id e_demo --golden-root tests/data/golden/bronze --pt-mult 1.0`
+- Run validation (CPCV with purge/embargo):
+  - `PYTHONPATH=src python -m qedge.cli validate run --edge-id e_demo --folds 6 --purge 20 --embargo 5`
+  - Outputs fold metrics under `data_lake/gold/e_demo/validation/fold=*.(parquet|jsonl)`
+- Write HTML report:
+  - `PYTHONPATH=src python -m qedge.cli validate report --edge-id e_demo --include-plots --emit-json`
+  - View `data_lake/gold/e_demo/validation/report.html`
+  - Compare against a prior run or file: `PYTHONPATH=src python -m qedge.cli validate report --edge-id e_demo --compare <path/to/report.json|mlflow_run_id>`
+- Enforce promotion gates (canary/live require gates):
+  - `QEDGE_ALLOW_MUTATIONS=1 PYTHONPATH=src python -m qedge.cli registry promote --edge-id e_demo --to canary`
+  - Gates read medians from latest validation: `dsr_prob >= dsr_min`, `spa_p <= spa_alpha`, `dm_p <= dm_alpha` (`configs/global.yaml`)
+  - CLI prints a dict with `allowed` and `gating` details (medians, thresholds, reasons).
+  - On success, registry edge YAML is updated, an event is appended, and a snapshot is written. When available, the validation report is copied to a content‑addressed store under `data_lake/registry/artifacts/validation_reports/` and recorded as `artifacts.validation_report_uri`.
 
 ## 1) High‑level system
 

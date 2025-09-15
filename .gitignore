@@ -24,3 +24,8 @@ mlruns/
 Thumbs.db
 .env
 
+# Agents
+docs/milestones/*
+progress/logs/*
+export_python_to_markdown.py
+tests_/

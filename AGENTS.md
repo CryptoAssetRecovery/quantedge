@@ -14,6 +14,7 @@ This file governs how agents and contributors track project-wide progress for th
 - `MILESTONES.md`: High-level deliverables, owners, target dates, and status.
 - `RISKS.md`: Risk register (likelihood, impact, mitigation, owner, status).
 - `docs/templates/`: Templates for logs, ADRs, meeting notes, status reports.
+ - `docs/milestones/`: Milestone Briefs (one file per milestone) with intent, exit criteria, and a short execution plan.
 
 ## Update Protocol (Always Do This)
 1) Start of work
@@ -29,10 +30,14 @@ This file governs how agents and contributors track project-wide progress for th
    - Update the “Latest Update”, “Next Steps”, and “Completed” sections in `progress.md`.
    - If any milestone moved state, update `MILESTONES.md`.
 
+Milestone kickoff (additional requirement)
+- Before starting any milestone, add a Milestone Brief to `docs/milestones/` using `docs/templates/MILESTONE_BRIEF.md` and link it from the corresponding row in `MILESTONES.md`.
+
 ## Status & Naming Conventions
 - Status values: `planned`, `in_progress`, `blocked`, `completed`, `deferred`.
 - Log filenames: `progress/logs/YYYY-MM-DD-short-title.md` (UTC date).
 - ADR filenames: `docs/decisions/ADR-XXXX-title.md` (monotonic, zero-padded).
+ - Milestone briefs: `docs/milestones/MXX-Title-Case-With-Dashes.md` (e.g., `M22-Validation-Harness.md`).
 
 ## Change Control
 - `plan.md` is normative. Any material deviation requires an ADR.
@@ -43,6 +48,7 @@ This file governs how agents and contributors track project-wide progress for th
 - Progress logs: summary, changes since last update, plan deltas, decisions, risks/blockers, next actions.
 - Milestones: deliverable definition, owner, target date, exit criteria, and current status.
 - Risks: description, likelihood/impact, mitigation, owner, review date, and status.
+ - Milestone briefs: intent & scope, exit/acceptance criteria, deliverables, dependencies, phased plan (workstreams), and checkpoints.
 
 ## Collaboration Notes
 - Prefer small, frequent updates over large, infrequent ones.
@@ -55,4 +61,3 @@ This file governs how agents and contributors track project-wide progress for th
 
 ## Initial Setup Completed
 - This repository includes: `progress.md`, templates under `docs/templates/`, a decisions index `DECISIONS.md`, and seed ADR `ADR-0001` establishing this tracking approach.
-

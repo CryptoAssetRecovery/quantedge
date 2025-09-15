@@ -7,18 +7,26 @@ intended for golden/synthetic validation.
 """
 
 from datetime import datetime, date, time, timedelta, timezone
+try:  # Python 3.9+
+    from zoneinfo import ZoneInfo  # type: ignore
+except Exception:  # pragma: no cover
+    ZoneInfo = None  # type: ignore
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 
 def et_to_utc(dt_d: date, t_et: time) -> datetime:
-    """Convert a naive ET time to UTC, assuming standard time (UTC−05:00).
+    """Convert ET clock time on a given date to UTC, DST-aware when ZoneInfo is available.
 
-    Simplified for golden tests; DST-aware calendars can be added later.
+    Fallback preserves previous behavior (assumes UTC−05:00) to keep golden tests stable
+    when zoneinfo is unavailable.
     """
-    # Assume standard offset -5h
-    dt_naive = datetime(dt_d.year, dt_d.month, dt_d.day, t_et.hour, t_et.minute, t_et.second)
-    return (dt_naive.replace(tzinfo=timezone(timedelta(hours=-5)))
-            .astimezone(timezone.utc))
+    dt_local = datetime(dt_d.year, dt_d.month, dt_d.day, t_et.hour, t_et.minute, t_et.second)
+    if ZoneInfo is not None:
+        dt_local = dt_local.replace(tzinfo=ZoneInfo("America/New_York"))
+    else:
+        # Fallback: assume standard time (UTC−05:00)
+        dt_local = dt_local.replace(tzinfo=timezone(timedelta(hours=-5)))
+    return dt_local.astimezone(timezone.utc)
 
 
 def parse_release_time_et(s: str) -> time:
@@ -83,4 +91,3 @@ def backward_asof_macro_to_market(
             })
         out.append(row)
     return out
-

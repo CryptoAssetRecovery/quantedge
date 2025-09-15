@@ -21,7 +21,8 @@ def minimal_views_sql(lake_root: str = "data_lake") -> str:
     stmts.append(
         (
             """
-            CREATE OR REPLACE VIEW bronze_market_bars AS
+            -- NOTE: Apply after first files exist; read_parquet with empty globs may error.
+            CREATE OR REPLACE VIEW bronze.market_bars AS
             SELECT * FROM read_parquet(
                 '%s/market_bars/symbol=*/timeframe=*/dt=*/part-*.parquet'
             )
@@ -34,7 +35,7 @@ def minimal_views_sql(lake_root: str = "data_lake") -> str:
     stmts.append(
         (
             """
-            CREATE OR REPLACE VIEW bronze_macro_series AS
+            CREATE OR REPLACE VIEW bronze.macro_series AS
             SELECT * FROM read_parquet(
                 '%s/macro_series/series_id=*/vintage_date=*/part-*.parquet'
             )
@@ -47,7 +48,7 @@ def minimal_views_sql(lake_root: str = "data_lake") -> str:
     stmts.append(
         (
             """
-            CREATE OR REPLACE VIEW silver_features_market AS
+            CREATE OR REPLACE VIEW silver.features_market AS
             SELECT * FROM read_parquet(
                 '%s/features_market/symbol=*/timeframe=*/dt=*/part-*.parquet'
             )
